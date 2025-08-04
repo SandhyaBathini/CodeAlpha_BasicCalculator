@@ -1,0 +1,142 @@
+:root {
+  --primary: #3498db;
+  --accent: #e74c3c;
+  --light: #ecf0f1;
+  --dark: #2c3e50;
+--bg-gradient: linear-gradient(135deg, #dbeafe, #f0f9ff);
+
+  --screen-dark: rgba(0, 0, 0, 0.85);
+  --screen-light: rgba(255, 255, 255, 0.9);
+}
+
+body {
+  margin: 0;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  background: var(--bg-gradient);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+  transition: background 0.3s ease;
+}
+
+.calculator {
+  width: 350px;
+  border-radius: 15px;
+  overflow: hidden;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+  background-color: var(--dark);
+  color: white;
+  transition: transform 0.3s ease;
+  position: relative;
+}
+
+.calculator:hover {
+  transform: translateY(-5px);
+}
+
+.screen {
+  padding: 20px;
+  background-color: var(--screen-dark);
+  text-align: right;
+  font-size: 2.5rem;
+  min-height: 100px;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+}
+
+.previous-operand {
+  font-size: 1rem;
+  color: rgba(255, 255, 255, 0.7);
+  margin-bottom: 5px;
+}
+
+.buttons {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 5px;
+  padding: 10px;
+  background-color: var(--dark);
+}
+
+button {
+  padding: 18px;
+  font-size: 1.2rem;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  background-color: var(--light);
+  transition: all 0.2s ease;
+}
+
+button.operator {
+  background-color: var(--primary);
+  color: white;
+}
+
+button.clear,
+button.delete {
+  background-color: #7f8c8d;
+  color: white;
+}
+
+button.equals {
+  background-color: var(--accent);
+  color: white;
+  grid-column: span 2;
+}
+
+button:hover {
+  transform: scale(0.97);
+  opacity: 0.95;
+}
+
+.theme-toggle {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  padding: 5px 12px;
+  font-size: 0.9rem;
+  background-color: var(--accent);
+  color: white;
+  border: none;
+  border-radius: 20px;
+  cursor: pointer;
+}
+
+.history {
+  padding: 10px;
+  font-size: 0.85rem;
+  background-color: #1f2a38;
+  color: #ccc;
+  height: 100px;
+  overflow-y: auto;
+  font-family: monospace;
+}
+
+.footer {
+  text-align: center;
+  padding: 8px;
+  font-size: 0.75rem;
+  color: #ccc;
+}
+
+.light-mode {
+  --dark: #ffffff;
+  --light: #e0e0e0;
+  --screen-dark: var(--screen-light);
+  --primary: #2980b9;
+  --accent: #d63031;
+  color: #000;
+}
+
+.light-mode .calculator {
+  background-color: #f5f5f5;
+  color: #000;
+}
+
+.light-mode .history {
+  background-color: #eaeaea;
+  color: #333;
+}
